@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <div class="icon"><span><i class="ri-stack-line"></i></span></div>
+            <div class="title">
+                <h3>FinTrack Pro</h3>
+                <p>Enterprise Finance</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="db-link"><span><i class="ri-dashboard-line"></i></span>Dashboard</a>
+            <a href="#" id="set-link"><span><i class="ri-settings-2-line"></i></span>Settings</a>
+        </div>
+        <div class="actions">
+            <button id="addTransaction">Add Transaction</button>
+            <button>Logout</button>
+        </div>
+    </nav>
+    <!-- Navbar -->
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+        <h1>Financial Overview</h1>
+        <p>Real-time tracking application</p>
+
+        <div class="cards">
+            <div class="card">
+                <span><i id="b" class="ri-bank-line"></i></span>
+                <h3>Current Balance</h3>
+                <p id="balance">$0.00</p>
+            </div>
+            <div class="card">
+                <span><i id="i" class="ri-arrow-right-up-line"></i></span>
+                <h3>Total Income</h3>
+                <p id="income">$0.00</p>
+            </div>
+            <div class="card">
+                <span><i id="e" class="ri-arrow-right-down-line"></i></span>
+                <h3>Total Expense</h3>
+                <p id="expense">$0.00</p>
+            </div>
+            <div class="card">
+                <span><i id="t" class="ri-hand-coin-line"></i></span>
+                <h3>Total Transactions</h3>
+                <p id="transactions">0</p>
+            </div>
+        </div>
+
+        <div class="chart">
+            <h2>Cash Flow Analysis</h2>
+            <canvas id="flowchart"></canvas>
+        </div>
+
+        <div class="transaction-section">
+            <h2>All Transactions</h2>
+            <div class="btns">
+                <button onclick="setFilter('all')">All</button>
+                <button onclick="setFilter('income')">Income</button>
+                <button onclick="setFilter('expense')">Expense</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTable">
+                    <tr>
+                        <td colspan="5">No Transaction found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+
+    <!-- Settings -->
+     <section id="settings" class="page">
+        <h2>Settings</h2>
+
+        <div class="setting-grp">
+            <label for="displayname">Display Name</label>
+            <input type="text" id="displayname" placeholder="Enter your name">
+        </div>
+
+        <div class="setting-grp">
+
+            <label for="currencySelect">Preferred Currency</label>
+
+            <select id="currencySelect">
+
+                <option value="$">$ - USD</option>
+
+                <option value="₹">₹ - INR</option>
+
+                <option value="€">€ - EUR</option>
+
+                <option value="£">£ - GBP</option>
+
+                <option value="¥">¥ - JPY</option>
+
+            </select>
+        </div>
+
+        <div class="setting-grp dark-mode-row">
+            <label for="darkmode">Dark Mode</label>
+            <input type="checkbox" id="darkmode">
+        </div>
+
+        <div class="setting-grp">
+            <button id="reset">
+                Reset All Data
+            </button>
+        </div>
+    </section>
+    <!-- Settings -->
+
+    <!-- Add Transaction Modal -->
+
+    <div id="transactionModal" class="modal">
+        <div class="content">
+            <div class="header">
+                <h2>Add Transaction</h2>
+                <span id="close">&times;</span>
+            </div>
+
+            <form id="transactionForm">
+                <label for="type">Type</label>
+                <select id="type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g Amazone, Salary, Coffee">
+
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+
+                <label for="date">Date</label>
+                <input type="date" id="date">
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="">Select a Category</option>
+                    <option>Food & Dining</option>
+                    <option>Shopping</option>
+                    <option>Recharge & Bills</option>
+                    <option>Petrol</option>
+                    <option>Salary</option>
+                    <option>Entertainment</option>
+                    <option>Others</option>
+                </select>
+
+                <button type="submit">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+    <!-- Add Transaction Modal -->
+
+
+    
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
